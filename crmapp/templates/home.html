@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+    {% if user.is_authenticated %}
+
+
+    <div class="mt-4">
+
+
+        <table class="table table-striped table-bordered table-hover">
+            <tr>
+                <thead class="table-dark">
+                    <th scope="col">First_name</th>
+                    <th scope="col">Lat_name</th>
+                    <th scope="col">email</th>
+                    <th scope="col">phone</th>
+                    <th scope="col">address</th>
+                    <th scope="col">state</th>
+                    <th scope="col">city</th>
+                    <th scope="col">Zip_code</th>
+                    <th scope="col">Created_at</th>
+                    <th scope="col">Id</th>
+        
+                </thead>
+    
+
+            </tr>
+       
+    
+        
+    
+            <tbody>
+                {% if product %}
+                {% for produ in product %}
+
+                <tr>
+                
+                
+                    <td>{{ produ.first_name }}</td>
+                    <td>{{ produ.last_name }}</td>
+                    <td>{{ produ.email }}</td>
+                    <td>{{produ.phone }}</td>
+                    <td>{{ produ.address }}</td>
+                    <td>{{ produ.state }}</td>
+                    <td>{{ produ.city }}</td>
+                    <td>{{ produ.zipcode }}</td>
+                    <td>{{ produ.created_at }}</td>
+                    <td><a href="{% url 'record' produ.id %}">{{ produ.id }}</a></td>
+                </tr> 
+                {% endfor %}
+                {% endif %}
+            
+        
+    
+                
+            
+            </tbody>
+            </table>
+        </div>
+       
+            
+
+    {% else %}
+        <h1>Login</h1>
+        <br/>
+        <form method="POST" action="{% url 'home' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="First Name" name="first_name" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" placeholder="Enter password" name="password" required>
+            </div>
+            <br/>
+            <button class="btn btn-secondary" type="submit">Submit</button>
+        </form>
+    {% endif %}
+{% endblock %}
+

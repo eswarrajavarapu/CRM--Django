@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="POST" >
+    {% csrf_token %}
+    {{ form.as_p }}
+    <a href="{% url 'home' %}"><button class="btn btn-secondary">Back</button></a>
+
+    <button class="btn btn-secondary">Submit</button>
+{% endblock %}
